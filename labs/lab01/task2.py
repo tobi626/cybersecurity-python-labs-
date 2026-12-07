@@ -1,16 +1,13 @@
 import os
 import sys
 
-sys.path.append(
-    os.path.abspath(os.path.join(os.path.dirname(__file__), "../../"))
-)
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
 
 from shared.student import (
     GROUP_NAME,
     STUDENT_NAME,
     VARIANT_NUMBER,
 )
-
 
 users = {
     "red_team_lead": {
@@ -73,7 +70,7 @@ def get_level_name(resource_level):
 def check_access(username, resource_name, resource_level):
     if username not in users:
         return False, "User not found"
-    
+
     if username in blocked_users:
         return False, "User is blocked"
 
@@ -100,10 +97,7 @@ def print_resources():
 
 def print_users_info():
     print("Користувачі системи:")
-    header = (
-        f"{'Логін':<22}{'Роль':<14}{'Департамент':<14}"
-        f"{'Допуск':<9}{'Активний':<9}"
-    )
+    header = f"{'Логін':<22}{'Роль':<14}{'Департамент':<14}{'Допуск':<9}{'Активний':<9}"
     print(header)
 
     for username, user_info in users.items():
@@ -125,18 +119,13 @@ def print_access_results():
 
     for username in users:
         for resource_name, resource_level in resources:
-            allowed, reason = check_access(
-                username, resource_name, resource_level
-            )
+            allowed, reason = check_access(username, resource_name, resource_level)
             if allowed:
                 allow_count = allow_count + 1
                 print(f"user={username} resource={resource_name} -> ALLOW")
             else:
                 deny_count = deny_count + 1
-                print(
-                    f"user={username} resource={resource_name} "
-                    f"-> DENY ({reason})"
-                )
+                print(f"user={username} resource={resource_name} -> DENY ({reason})")
         print()
 
     print(f"Усього дозволів (ALLOW): {allow_count}")

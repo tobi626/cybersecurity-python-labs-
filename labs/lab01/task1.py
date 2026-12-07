@@ -2,16 +2,13 @@ import os
 import random
 import sys
 
-sys.path.append(
-    os.path.abspath(os.path.join(os.path.dirname(__file__), "../../"))
-)
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
 
 from shared.student import (
     GROUP_NAME,
     STUDENT_NAME,
     VARIANT_NUMBER,
 )
-
 
 passwords = [
     "InfoS3c@2023",
@@ -96,13 +93,13 @@ def count_met_criteria(password, criteria):
 def password_marks(password):
     marks = ""
     if has_digit(password):
-        marks = marks + "D" 
+        marks = marks + "D"
     if has_upper(password):
-        marks = marks + "U"  
+        marks = marks + "U"
     if has_lower(password):
-        marks = marks + "L" 
+        marks = marks + "L"
     if has_special(password):
-        marks = marks + "S"  
+        marks = marks + "S"
     return marks
 
 
@@ -149,8 +146,7 @@ def check_password(password, all_passwords, criteria, forbidden_passwords):
 
 def print_analysis_table(analysis_results):
     header = (
-        f"{'No':<4}{'Пароль':<20}{'Довжина':<9}"
-        f"{'Символи':<9}{'Рівень надійності':<17}"
+        f"{'No':<4}{'Пароль':<20}{'Довжина':<9}{'Символи':<9}{'Рівень надійності':<17}"
     )
     print(header)
 
@@ -215,9 +211,7 @@ def main():
 
     analysis_results = []
     for password in passwords:
-        strength = check_password(
-            password, passwords, criteria, forbidden_passwords
-        )
+        strength = check_password(password, passwords, criteria, forbidden_passwords)
         length = len(password)
         marks = password_marks(password)
         analysis_results.append((password, length, marks, strength))

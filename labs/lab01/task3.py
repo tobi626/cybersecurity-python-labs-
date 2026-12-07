@@ -6,9 +6,7 @@ import sys
 from datetime import datetime
 from functools import wraps
 
-sys.path.append(
-    os.path.abspath(os.path.join(os.path.dirname(__file__), "../../"))
-)
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
 
 from shared.student import (
     GROUP_NAME,
@@ -16,9 +14,8 @@ from shared.student import (
     VARIANT_NUMBER,
 )
 
-
-HASH_ALGORITHM = "blake2s" 
-MIN_PASSWORD_LENGTH = 9  
+HASH_ALGORITHM = "blake2s"
+MIN_PASSWORD_LENGTH = 9
 PERSONAL_SALT = str(VARIANT_NUMBER).zfill(5)
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
@@ -44,6 +41,7 @@ users_db = []
 class ValidationError(Exception):
     pass
 
+
 def generate_hash(password: str, salt: str = "00000") -> str:
     if password is None or password == "":
         raise ValueError("Пароль не може бути порожнім")
@@ -52,8 +50,7 @@ def generate_hash(password: str, salt: str = "00000") -> str:
 
     if len(password) < MIN_PASSWORD_LENGTH:
         raise ValidationError(
-            f"Пароль коротший за мінімальну довжину "
-            f"({MIN_PASSWORD_LENGTH} символів)"
+            f"Пароль коротший за мінімальну довжину ({MIN_PASSWORD_LENGTH} символів)"
         )
 
     hash_object = hashlib.new(HASH_ALGORITHM)
@@ -91,9 +88,8 @@ def create_users(users_list):
         print(f"    Файл не знайдено: {error}")
     except PermissionError as error:
         print(f"    Немає прав доступу до файлу: {error}")
-    except IOError as error:  
+    except OSError as error:
         print(f"    Помилка вводу/виводу: {error}")
-
 
 
 def read_users_db():
@@ -109,7 +105,7 @@ def read_users_db():
         print("    Файл users.csv не знайдено. Спочатку створіть базу.")
     except PermissionError as error:
         print(f"    Немає прав доступу до файлу: {error}")
-    except IOError as error:  
+    except OSError as error:
         print(f"    Помилка вводу/виводу: {error}")
     return users_list
 
@@ -127,7 +123,6 @@ def print_users_db(users_list):
     print(f"Усього записів у базі: {len(users_list)}")
 
 
-
 def write_log(event_record):
     events = []
 
@@ -135,15 +130,15 @@ def write_log(event_record):
         with open(LOG_JSON_PATH, "r", encoding="utf-8") as file:
             events = json.load(file)
     except FileNotFoundError:
-        events = []  
+        events = []
     except PermissionError as error:
         print(f"    Немає прав доступу до журналу: {error}")
         return
-    except IOError as error: 
+    except OSError as error:
         print(f"    Помилка вводу/виводу журналу: {error}")
         return
     except ValueError:
-        events = []  
+        events = []
 
     events.append(event_record)
 
@@ -152,7 +147,7 @@ def write_log(event_record):
             json.dump(events, file, ensure_ascii=False, indent=4)
     except PermissionError as error:
         print(f"    Немає прав доступу до журналу: {error}")
-    except IOError as error:  
+    except OSError as error:
         print(f"    Помилка вводу/виводу журналу: {error}")
 
 
@@ -174,7 +169,7 @@ def log_event(func):
         else:
             event_user = "unknown"
 
-        current_time = datetime.now() 
+        current_time = datetime.now().astimezone()
         event_time = current_time.strftime("%Y-%m-%d %H:%M:%S")
 
         event_record = {
@@ -203,9 +198,7 @@ def login(username: str, password: str) -> bool:
         if row[0] == username:
             stored_hash = row[1]
             entered_hash = generate_hash(password, PERSONAL_SALT)
-            if stored_hash == entered_hash:  
-                return True
-            return False
+            return stored_hash == entered_hash
 
     return False
 
@@ -220,7 +213,7 @@ def print_log():
     except PermissionError as error:
         print(f"    Немає прав доступу до журналу: {error}")
         return
-    except IOError as error:  
+    except OSError as error:
         print(f"    Помилка вводу/виводу журналу: {error}")
         return
 
@@ -250,7 +243,7 @@ def main():
         print(f"    ValueError: {error}")
     except PermissionError as error:
         print(f"    Немає прав доступу: {error}")
-    except IOError as error:  
+    except OSError as error:
         print(f"    Помилка вводу/виводу: {error}")
     print()
 
@@ -316,7 +309,7 @@ def read_missing_file():
     except PermissionError as error:
         print(f"    Немає прав доступу до файлу: {error}")
         return None
-    except IOError as error:  
+    except OSError as error:
         print(f"    Помилка вводу/виводу: {error}")
         return None
 
